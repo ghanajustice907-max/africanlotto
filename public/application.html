@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTN MoMo — Loan Application</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+         :root {
+            --momo-yellow: #FFCC00;
+            --momo-yellow-dark: #E5B800;
+            --momo-yellow-light: #FFFBEB;
+            --momo-yellow-tint: #FEF08A;
+            --momo-teal: #004E71;
+            --momo-dark: #1E1E24;
+            --momo-gray: #6B7280;
+            --momo-bg: #F4F5F7;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html,
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: var(--momo-bg);
+            color: var(--momo-dark);
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+        
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: clamp(12px, 3vw, 24px);
+            background-image: radial-gradient(circle at top right, rgba(255, 204, 0, 0.14), transparent 40%);
+        }
+        
+        header {
+            width: 100%;
+            max-width: 480px;
+            padding: clamp(10px, 2.5vw, 14px) clamp(16px, 4vw, 20px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            margin-bottom: clamp(14px, 3vw, 20px);
+            border-bottom: 3px solid var(--momo-yellow);
+        }
+        
+        .back-btn {
+            font-size: clamp(22px, 5vw, 26px);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--momo-dark);
+            transition: color 0.2s ease, transform 0.15s ease;
+        }
+        
+        .back-btn:hover {
+            color: var(--momo-teal);
+            transform: translateX(-2px);
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .brand img {
+            height: clamp(34px, 7vw, 42px);
+            width: clamp(34px, 7vw, 42px);
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            line-height: 1.1;
+        }
+        
+        .brand-name {
+            font-weight: 800;
+            font-size: clamp(14px, 3.5vw, 16px);
+            color: var(--momo-teal);
+            letter-spacing: -0.3px;
+        }
+        
+        .brand-sub {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--momo-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .card {
+            background: #ffffff;
+            border-radius: clamp(18px, 5vw, 24px);
+            padding: clamp(24px, 6vw, 34px) clamp(20px, 5vw, 30px);
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 18px 45px rgba(30, 30, 36, 0.08);
+            display: flex;
+            flex-direction: column;
+            border-top: 5px solid var(--momo-yellow);
+        }
+        
+        .form-title {
+            font-size: clamp(22px, 5vw, 26px);
+            font-weight: 800;
+            text-align: center;
+            color: var(--momo-dark);
+            letter-spacing: -0.4px;
+            margin-bottom: 14px;
+        }
+        
+        .progress-bar {
+            width: 180px;
+            height: 6px;
+            background: #E5E7EB;
+            border-radius: 3px;
+            margin: 10px auto 12px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            width: 33.33%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--momo-yellow), var(--momo-yellow-dark));
+            border-radius: 3px;
+        }
+        
+        .step-text {
+            text-align: center;
+            color: var(--momo-teal);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--momo-dark);
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .form-select,
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid #E5E7EB;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            color: var(--momo-dark);
+            background: #FAFAFB;
+            margin-bottom: 20px;
+            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .form-textarea {
+            min-height: 96px;
+            resize: vertical;
+        }
+        
+        .form-select:focus,
+        .form-input:focus,
+        .form-textarea:focus {
+            border-color: var(--momo-teal);
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.22);
+            outline: none;
+        }
+        
+        .invalid {
+            border-color: #C62828 !important;
+            background: #FFF3F4 !important;
+        }
+        
+        .helper-hint {
+            font-size: 12px;
+            color: var(--momo-gray);
+            margin-top: -14px;
+            margin-bottom: 20px;
+        }
+        
+        .next-btn {
+            width: 100%;
+            padding: clamp(14px, 4vw, 16px);
+            background: linear-gradient(135deg, var(--momo-yellow), var(--momo-yellow-dark));
+            color: var(--momo-dark);
+            border: none;
+            border-radius: 12px;
+            font-size: clamp(15px, 4vw, 17px);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            margin-top: 8px;
+            box-shadow: 0 8px 20px rgba(255, 204, 0, 0.35);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        
+        .next-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(255, 204, 0, 0.45);
+        }
+        
+        .next-btn:active {
+            transform: translateY(0);
+        }
+        
+        footer {
+            padding: clamp(14px, 3vw, 18px);
+            color: var(--momo-gray);
+            font-size: clamp(11px, 3vw, 12px);
+            text-align: center;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <button class="back-btn" onclick="history.back()" aria-label="Go back">←</button>
+        <div class="brand">
+            <img src="https://pbs.twimg.com/profile_images/1621123101177139202/QPb0nzwB_400x400.jpg" alt="MTN MoMo Logo">
+            <div class="brand-text">
+                <span class="brand-name">MTN MOMO</span>
+                <span class="brand-sub">Y'ello South Africa</span>
+            </div>
+        </div>
+        <div style="width: 24px;"></div>
+    </header>
+
+    <main class="card">
+        <h1 class="form-title">Loan Application</h1>
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+        <div class="step-text">Step 1 of 3</div>
+
+        <label class="form-label" for="loanType">Loan Type</label>
+        <select class="form-select" id="loanType">
+            <option>Personal Loan</option>
+            <option>Business Loan</option>
+            <option>Home Loan</option>
+            <option>Car Loan</option>
+            <option>Education Loan</option>
+        </select>
+
+        <label class="form-label" for="loanAmount">Loan Amount (ZAR)</label>
+        <input type="number" class="form-input" id="loanAmount" placeholder="86400" min="1700" max="86400" step="300">
+        <div class="helper-hint">Min: R 1,700 — Max: R 86,400</div>
+
+        <label class="form-label" for="loanTerm">Loan Term</label>
+        <select class="form-select" id="loanTerm">
+            <option>6 Months</option>
+            <option>12 Months</option>
+            <option>18 Months</option>
+            <option>24 Months</option>
+            <option>36 Months</option>
+            <option>48 Months</option>
+            <option>60 Months</option>
+        </select>
+
+        <label class="form-label" for="loanPurpose">Purpose of Loan</label>
+        <textarea class="form-textarea" id="loanPurpose" placeholder="What will you use the loan for?"></textarea>
+
+        <button class="next-btn" id="nextBtn">NEXT STEP</button>
+    </main>
+
+    <footer>© 2026 MTN MoMo South Africa. All rights reserved.</footer>
+
+    <script>
+        const MIN_LOAN = 1700;
+        const MAX_LOAN = 86400;
+
+        // Pre-fill from calculator
+        if (localStorage.getItem('loanAmount')) {
+            document.getElementById('loanAmount').value = localStorage.getItem('loanAmount');
+        }
+        if (localStorage.getItem('loanTerm')) {
+            document.getElementById('loanTerm').value = localStorage.getItem('loanTerm') + ' Months';
+        }
+
+        document.getElementById('nextBtn').addEventListener('click', function() {
+            const amount = parseFloat(document.getElementById('loanAmount').value.trim());
+            const purpose = document.getElementById('loanPurpose').value.trim();
+
+            let valid = true;
+            document.querySelectorAll('.form-input, .form-textarea').forEach(el => el.classList.remove('invalid'));
+
+            if (!amount || amount < MIN_LOAN || amount > MAX_LOAN) {
+                document.getElementById('loanAmount').classList.add('invalid');
+                valid = false;
+            }
+            if (!purpose) {
+                document.getElementById('loanPurpose').classList.add('invalid');
+                valid = false;
+            }
+
+            if (!valid) {
+                alert('Please enter a valid amount between R 1,700 and R 86,400 and fill in all required fields.');
+                return;
+            }
+
+            localStorage.setItem('loanType', document.getElementById('loanType').value);
+            localStorage.setItem('loanAmount', amount);
+            localStorage.setItem('loanTerm', document.getElementById('loanTerm').value.replace(' Months', ''));
+            localStorage.setItem('loanPurpose', purpose || 'Not specified');
+            localStorage.setItem('loanCurrency', 'ZAR');
+
+            window.location.href = 'details.html';
+        });
+    </script>
+</body>
+
+</html>

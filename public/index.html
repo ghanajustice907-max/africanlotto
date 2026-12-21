@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Africa Lotto — UI Recreation</title>
+  <style>
+    :root {
+      --purple-dark: #4c1d7a;
+      --purple: #63289c;
+      --purple-auth: #7b249e;
+      --purple-auth-dark: #5f187c;
+      --purple-light: #e5d8f3;
+      --yellow: #f9e600;
+      --red: #e31b23;
+      --gold-1: #fff0a8;
+      --gold-2: #d4a024;
+      --gold-3: #8c5a08;
+      --green: #16b84e;
+      --green-dark: #0f8e3b;
+      --white: #ffffff;
+      --ink: #22172e;
+      --muted: #6b5f7a;
+      --border: #d9cfe4;
+      --input-bg: #f6f4f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(90deg, #e7d9f5 0%, #f5effb 48%, #d7c3ec 52%, #e8dcf6 100%);
+      min-height: 100vh;
+    }
+
+    /* Top Utility Bar */
+    .topbar {
+      background: var(--purple-dark);
+      color: var(--white);
+      font-size: 12px;
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-wordmark {
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1;
+      display: inline-flex;
+      flex-direction: column;
+      text-transform: uppercase;
+    }
+
+    .brand-wordmark .main { font-size: 18px; }
+    .brand-wordmark .red { color: var(--red); }
+    .brand-wordmark .yellow { color: var(--yellow); }
+    .brand-wordmark .sub {
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      color: #f3e9ff;
+      margin-top: 2px;
+    }
+
+    .social-dots {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .social-dots span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+    }
+
+    /* Nav Strip */
+    .nav-strip {
+      background: var(--purple);
+      border-top: 3px solid var(--yellow);
+      color: var(--white);
+      font-size: 11px;
+    }
+
+    .nav-strip-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 4px 16px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      opacity: 0.9;
+      text-transform: uppercase;
+    }
+
+    .auth-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .auth-btns button {
+      background: var(--purple-dark);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 10px;
+      cursor: pointer;
+      text-transform: uppercase;
+      border-radius: 2px;
+    }
+
+    .auth-btns button:hover {
+      background: var(--purple-auth);
+    }
+
+    /* Yellow Promo Header */
+    .promo-bar {
+      background: var(--yellow);
+      color: var(--purple-dark);
+      border-bottom: 1px solid #d4c300;
+    }
+
+    .promo-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .promo-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .promo-left a {
+      color: var(--purple-dark);
+      text-decoration: none;
+    }
+
+    /* African-inspired SVG Pattern Divider */
+    .pattern-divider {
+      height: 36px;
+      width: 100%;
+      background-color: var(--purple-dark);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='36' viewBox='0 0 120 36'%3E%3Cpath d='M0 18 Q15 2 30 18 T60 18 T90 18 T120 18' fill='none' stroke='%23f9e600' stroke-width='4'/%3E%3Cpath d='M0 26 Q15 10 30 26 T60 26 T90 26 T120 26' fill='none' stroke='%23e31b23' stroke-width='3'/%3E%3Ccircle cx='30' cy='10' r='4' fill='%2316b84e'/%3E%3Ccircle cx='90' cy='10' r='4' fill='%2316b84e'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-size: auto 36px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 340px;
+      background: radial-gradient(circle at 65% 40%, #9b4dca 0%, #5a1f8c 55%, #371059 100%);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-inner {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 56px 0;
+      display: grid;
+      grid-template-columns: 300px 1fr auto;
+      align-items: center;
+      gap: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .host-image-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      height: 320px;
+    }
+
+    .host-image-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+    }
+
+    .hero-copy {
+      text-align: center;
+      padding-bottom: 20px;
+    }
+
+    .hero-lockup {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-side-stack {
+      display: flex;
+      flex-direction: column;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.95;
+      font-size: 28px;
+      text-align: right;
+    }
+
+    .hero-slot-word {
+      font-size: clamp(64px, 11vw, 132px);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -2px;
+      background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 52%, var(--gold-3) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 0 #422400);
+    }
+
+    .hero-games {
+      font-style: italic;
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 700;
+      align-self: flex-end;
+    }
+
+    .hero-tagline {
+      margin-top: 14px;
+      font-size: 18px;
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-tagline .highlight {
+      color: var(--yellow);
+      font-weight: 800;
+      font-style: normal;
+    }
+
+    .ribbon-badge {
+      background: var(--red);
+      color: var(--white);
+      font-weight: 900;
+      font-size: 14px;
+      line-height: 1.15;
+      padding: 12px 14px;
+      text-align: center;
+      border-radius: 4px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      align-self: flex-start;
+      margin-top: 8px;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.45);
+      color: var(--white);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .carousel-btn.prev { left: 12px; }
+    .carousel-btn.next { right: 12px; }
+
+    .age-badge {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 20;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--white);
+      color: #111;
+      border: 4px solid var(--red);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 18px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Main Sections Container */
+    .catalog {
+      max-width: 1040px;
+      margin: 28px auto 48px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .category-section {
+      background: var(--white);
+      box-shadow: 0 6px 20px rgba(45, 16, 77, 0.12);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .category-header {
+      background: linear-gradient(90deg, var(--purple-dark), var(--purple));
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-right: 14px;
+    }
+
+    .category-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .category-swatch {
+      width: 48px;
+      height: 40px;
+      background: repeating-linear-gradient(
+        45deg,
+        var(--red) 0 8px,
+        var(--yellow) 8px 16px,
+        var(--green) 16px 24px
+      );
+    }
+
+    .category-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .category-controls button {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 3px;
+      padding: 3px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      padding: 14px;
+      background: #f7f4fb;
+    }
+
+    .game-card {
+      position: relative;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 124px;
+    }
+
+    .game-card::before {
+      content: "";
+      position: absolute;
+      inset: -30% -10% auto -10%;
+      height: 75%;
+      background: #ece7f2;
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    .game-card-body {
+      position: relative;
+      z-index: 1;
+      padding: 14px 12px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .game-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--purple-light);
+      color: var(--purple-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .game-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .play-btn {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      border: none;
+      background: var(--green);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+
+    .play-btn:hover { background: var(--green-dark); }
+
+    /* Footer */
+    footer {
+      background: var(--purple-dark);
+      color: #e8def5;
+      padding: 28px 16px 36px;
+      font-size: 12px;
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 1.4fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .payment-pills {
+      display: flex;
+      gap: 6px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .payment-pills span {
+      background: var(--white);
+      color: var(--purple-dark);
+      font-weight: 800;
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 3px;
+    }
+
+    .footer-links { list-style: none; }
+    .footer-links li {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 6px 0;
+      display: flex;
+      justify-content: space-between;
+    }
+    .footer-links a { color: var(--white); text-decoration: none; }
+
+    .sms-form { display: flex; margin-top: 10px; }
+    .sms-form input {
+      flex: 1;
+      padding: 7px 10px;
+      border: none;
+      border-radius: 3px 0 0 3px;
+      font-size: 12px;
+    }
+    .sms-form button {
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      padding: 0 14px;
+      font-weight: 700;
+      font-size: 11px;
+      border-radius: 0 3px 3px 0;
+      cursor: pointer;
+    }
+    .sms-status { margin-top: 6px; font-size: 11px; color: var(--yellow); min-height: 16px; }
+
+    /* ================= AUTH MODAL (LOGIN & REGISTER) ================= */
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 9, 41, 0.68);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .auth-overlay.open {
+      display: flex;
+    }
+
+    .auth-card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.4);
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .auth-card::before {
+      content: "";
+      position: absolute;
+      top: -54px;
+      right: -46px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(123, 36, 158, 0.08);
+      pointer-events: none;
+    }
+
+    .auth-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--purple-auth);
+      color: var(--white);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .auth-close:hover { background: var(--purple-auth-dark); }
+
+    .auth-body {
+      position: relative;
+      z-index: 1;
+      padding: 26px 24px 22px;
+    }
+
+    .auth-body h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0b0b0d;
+      margin-bottom: 6px;
+    }
+
+    .auth-subtitle {
+      font-size: 13.5px;
+      color: #1f1f24;
+      margin-bottom: 18px;
+    }
+
+    .auth-field {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .auth-field .field-icon {
+      position: absolute;
+      left: 14px;
+      width: 18px;
+      height: 18px;
+      color: #2c2c34;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+    }
+
+    .auth-field input {
+      width: 100%;
+      padding: 12px 42px 12px 44px;
+      border-radius: 999px;
+      border: 1px solid #e5e2ea;
+      background: var(--input-bg);
+      font-size: 14px;
+      color: #1f1f24;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .auth-field input:focus {
+      border-color: var(--purple-auth);
+      background: var(--white);
+    }
+
+    .auth-field input::placeholder { color: #9e9aa6; }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      border: none;
+      background: transparent;
+      color: #7c7785;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 4px;
+    }
+
+    .auth-checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13.5px;
+      color: #1f1f24;
+      margin: 4px 0 18px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .auth-checkbox-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--purple-auth);
+      cursor: pointer;
+    }
+
+    .auth-submit {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 999px;
+      background: var(--purple-auth);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .auth-submit:hover { background: var(--purple-auth-dark); }
+
+    .auth-helper {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 13.5px;
+      color: #1f1f24;
+    }
+
+    .auth-helper button,
+    .auth-helper a {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--purple-auth);
+      font-weight: 600;
+      font-size: 13.5px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .auth-helper button:hover,
+    .auth-helper a:hover { text-decoration: underline; }
+
+    .auth-msg {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--green-dark);
+      min-height: 16px;
+    }
+
+    .auth-footer {
+      background: var(--purple-auth);
+      color: var(--white);
+      padding: 20px 16px 24px;
+      text-align: center;
+    }
+
+    .auth-footer h3 {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .social-tile {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--white);
+      color: #111;
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 18px;
+      transition: transform 0.12s ease;
+    }
+
+    .social-tile:hover { transform: translateY(-2px); }
+
+    .auth-age-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--white);
+      color: #0b0b0d;
+      border: 4px solid var(--red);
+      font-weight: 900;
+      font-size: 19px;
+    }
+
+    .auth-view { display: none; }
+    .auth-view.active { display: block; }
+
+    @media (max-width: 860px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 20px 24px 0;
+      }
+      .host-image-wrap {
+        height: 240px;
+        order: 3;
+      }
+      .hero-side-stack { text-align: center; }
+      .ribbon-badge { align-self: center; }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-wordmark">
+          <span class="main"><span class="red">AFRICA</span><span class="yellow">LOTTO</span></span>
+          <span class="sub">THE <span class="red">REAL</span> LOTTO</span>
+        </div>
+        <div class="social-dots" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-strip">
+      <div class="nav-strip-inner">
+        <div class="nav-links">
+          <span>Results</span><span>|</span><span>Lottery</span><span>|</span><span>Soccer Lotto</span><span>|</span><span>Slots</span><span>|</span><span>About</span>
+        </div>
+        <div class="auth-btns">
+          <button type="button" id="openLoginBtn">Login</button>
+          <button type="button" id="openRegisterBtn">Register</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="promo-bar">
+      <div class="promo-inner">
+        <div class="promo-left">
+          <span>PLAY ONLINE</span>
+          <a href="#catalog">www.africalotto.co.zw</a>
+        </div>
+        <div class="brand-wordmark">
+          <span class="main"><span class="red">AFRICA</span><span style="color: var(--purple-dark);">LOTTO</span></span>
+          <span class="sub" style="color: var(--purple-dark);">THE <span class="red">REAL</span> LOTTO</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pattern-divider" role="presentation"></div>
+  </header>
+
+  <section class="hero" aria-label="Featured promotion">
+    <button class="carousel-btn prev" id="prevSlide" type="button" aria-label="Previous banner">&#8249;</button>
+
+    <div class="hero-inner">
+      <div class="host-image-wrap">
+        <img
+          src="https://pbs.twimg.com/media/FBP5ZEzWQAEQad4?format=png&name=large"
+          alt="Africa Lotto Host"
+        />
+      </div>
+
+      <div class="hero-copy">
+        <div class="hero-lockup">
+          <div class="hero-side-stack">
+            <span>WIN</span>
+            <span>BIG</span>
+            <span>ON</span>
+          </div>
+          <div class="hero-slot-word" id="heroMainWord">SLOT</div>
+          <div class="hero-games" id="heroSubWord">games</div>
+        </div>
+        <p class="hero-tagline">
+          <span>play anytime, anywhere</span>
+          <span class="highlight" id="heroHashtag">#START WINNING TODAY!</span>
+        </p>
+      </div>
+
+      <div class="ribbon-badge">NEW,<br />IMPROVED<br />FOR YOU</div>
+    </div>
+
+    <button class="carousel-btn next" id="nextSlide" type="button" aria-label="Next banner">&#8250;</button>
+  </section>
+
+  <main class="catalog" id="catalog"></main>
+
+  <div class="age-badge" aria-label="18 plus only">18+</div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="brand-wordmark">
+          <span class="main"><span class="red">AFRICA</span><span class="yellow">LOTTO</span></span>
+          <span class="sub">THE <span class="red">REAL</span> LOTTO</span>
+        </div>
+        <p style="margin-top: 10px; opacity: 0.85;">
+          Play responsibly. Placeholder footer copy for UI layout demonstration.
+        </p>
+        <div class="payment-pills">
+          <span>VISA</span><span>MC</span><span>MOBILE</span><span>BANK</span><span>WALLET</span>
+        </div>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="#catalog">Home</a><span>&rsaquo;</span></li>
+        <li><a href="#catalog">Draw Games</a><span>&rsaquo;</span></li>
+        <li><a href="#catalog">FAQ</a><span>&rsaquo;</span></li>
+        <li><a href="#catalog">Responsible Gaming</a><span>&rsaquo;</span></li>
+        <li><a href="#catalog">Terms &amp; Conditions</a><span>&rsaquo;</span></li>
+      </ul>
+
+      <div>
+        <strong style="color: var(--yellow); letter-spacing: 0.4px;">GET LOTTO ON MOBILE IN A JIFFY</strong>
+        <p style="margin-top: 6px; opacity: 0.9;">Enter your Zimbabwe number to receive a demo download link.</p>
+        <form class="sms-form" id="smsForm">
+          <input type="tel" id="smsInput" value="263 " placeholder="263 77 000 0000" required />
+          <button type="submit">SEND SMS</button>
+        </form>
+        <div class="sms-status" id="smsStatus" role="status"></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= LOGIN / REGISTER MODAL ================= -->
+  <div class="auth-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authHeading">
+    <div class="auth-card">
+      <button type="button" class="auth-close" id="closeAuthBtn" data-allow-action="true" aria-label="Close">&times;</button>
+
+      <!-- LOGIN VIEW -->
+      <div class="auth-body auth-view active" id="loginView">
+        <h2 id="authHeading">Login</h2>
+        <p class="auth-subtitle">Welcome Back! Use mobile Number to login.</p>
+
+        <form id="loginForm">
+          <div class="auth-field">
+            <span class="field-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
+            <input type="text" id="loginUser" placeholder="Mobile Number/Username" required />
+          </div>
+
+          <div class="auth-field">
+            <span class="field-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </span>
+            <input type="password" id="loginPassword" placeholder="Password" required />
+            <button type="button" class="toggle-password" data-target="loginPassword" data-allow-action="true" aria-label="Toggle password visibility">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+
+          <label class="auth-checkbox-row">
+            <input type="checkbox" id="rememberMe" />
+            <span>Remember Me</span>
+          </label>
+
+          <button type="submit" class="auth-submit" data-allow-action="true">Log-in</button>
+          <div class="auth-msg" id="loginMsg"></div>
+        </form>
+
+        <p class="auth-helper">
+          Forgot your password? <a href="#forgot" id="forgotLink">Click Here</a>
+        </p>
+        <p class="auth-helper" style="margin-top: 8px;">
+          Don't have an account? <button type="button" id="switchToRegister" data-allow-action="true">Register</button>
+        </p>
+      </div>
+
+      <!-- REGISTER VIEW -->
+      <div class="auth-body auth-view" id="registerView">
+        <h2>Register</h2>
+        <p class="auth-subtitle">Create your account using your Zimbabwe mobile number.</p>
+
+        <form id="registerForm">
+          <div class="auth-field">
+            <span class="field-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
+            <input type="tel" id="regPhone" value="263 " placeholder="263 77 123 4567" required />
+          </div>
+
+          <div class="auth-field">
+            <span class="field-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </span>
+            <input type="password" id="regPassword" placeholder="Any Password" required />
+            <button type="button" class="toggle-password" data-target="regPassword" data-allow-action="true" aria-label="Toggle password visibility">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+
+          <label class="auth-checkbox-row">
+            <input type="checkbox" required />
+            <span>I am 18+ and accept the Terms &amp; Conditions</span>
+          </label>
+
+          <button type="submit" class="auth-submit" data-allow-action="true">Create Account</button>
+          <div class="auth-msg" id="registerMsg"></div>
+        </form>
+
+        <p class="auth-helper">
+          Already have an account? <button type="button" id="switchToLogin" data-allow-action="true">Login</button>
+        </p>
+      </div>
+
+      <!-- SHARED PURPLE FOOTER -->
+      <div class="auth-footer">
+        <h3>FOLLOW US ON</h3>
+        <div class="social-row">
+          <a href="#" class="social-tile" aria-label="Facebook">f</a>
+          <a href="#" class="social-tile" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+          <a href="#" class="social-tile" aria-label="LinkedIn" style="font-size: 15px;">in</a>
+          <a href="#" class="social-tile" aria-label="X">X</a>
+        </div>
+        <div class="auth-age-badge" aria-label="18 plus only">18+</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Zimbabwe Phone Validation (+263 7x xxx xxxx, 263 7x xxx xxxx, or 07x xxx xxxx) */
+    function normalizeZimbabwePhone(raw) {
+      const digits = raw.replace(/[\s\-()]/g, "");
+      const match = digits.match(/^(?:\+?263|0)(7[1378]\d{7})$/);
+      return match ? `263${match[1]}` : null;
+    }
+
+    function attach263Prefix(input) {
+      const ensurePrefix = () => {
+        if (!input.value.startsWith("263 ")) {
+          const rest = input.value.replace(/^\+?263\s*/, "").replace(/^0/, "");
+          input.value = "263 " + rest;
+        }
+      };
+      input.addEventListener("focus", ensurePrefix);
+      input.addEventListener("input", ensurePrefix);
+      input.addEventListener("keydown", (e) => {
+        if (input.selectionStart <= 4 && (e.key === "Backspace" || e.key === "ArrowLeft")) {
+          e.preventDefault();
+        }
+      });
+    }
+
+    const regPhoneInput = document.getElementById("regPhone");
+    const smsInput = document.getElementById("smsInput");
+    attach263Prefix(regPhoneInput);
+    attach263Prefix(smsInput);
+
+    /* Hero Carousel */
+    const slides = [
+      { word: "SLOT", sub: "games", tag: "#START WINNING TODAY!" },
+      { word: "DRAW", sub: "jackpots", tag: "#PLAY LIVE DRAWS!" },
+      { word: "INSTANT", sub: "wins", tag: "#SPIN & COLLECT!" }
+    ];
+
+    let slideIndex = 0;
+    const heroMainWord = document.getElementById("heroMainWord");
+    const heroSubWord = document.getElementById("heroSubWord");
+    const heroHashtag = document.getElementById("heroHashtag");
+
+    function renderSlide() {
+      const s = slides[slideIndex];
+      heroMainWord.textContent = s.word;
+      heroSubWord.textContent = s.sub;
+      heroHashtag.textContent = s.tag;
+    }
+
+    document.getElementById("prevSlide").addEventListener("click", () => {
+      slideIndex = (slideIndex - 1 + slides.length) % slides.length;
+      renderSlide();
+    });
+
+    document.getElementById("nextSlide").addEventListener("click", () => {
+      slideIndex = (slideIndex + 1) % slides.length;
+      renderSlide();
+    });
+
+    /* Catalog Rendering */
+    const categories = [
+      { title: "DRAW GAMES", items: ["WORLD LOTTO", "QUICK 10", "POWER PLAY 5/35"] },
+      { title: "SOCCER LOTTERY", items: ["5-in-5 Score 1", "5-in-5 Score 2", "5-in-5 Score 10", "5-in-5 Score 12"] },
+      { title: "SLOT GAMES", items: ["777 Jackpot Party", "Jockey's Wild", "Space Fruits", "Tech Fever"] },
+      { title: "INSTANT WIN GAMES", items: ["Saddhu", "Casino Mini", "Galaxy Cashout", "Immortal Fortune"] }
+    ];
+
+    const catalogEl = document.getElementById("catalog");
+
+    categories.forEach((cat) => {
+      const section = document.createElement("section");
+      section.className = "category-section";
+
+      const header = document.createElement("div");
+      header.className = "category-header";
+      header.innerHTML = `
+        <div class="category-title-wrap">
+          <div class="category-swatch" aria-hidden="true"></div>
+          <h2 class="category-title">${cat.title}</h2>
+        </div>
+        <div class="category-controls">
+          <button type="button" class="toggle-btn" aria-expanded="true">Collapse</button>
+        </div>
+      `;
+
+      const grid = document.createElement("div");
+      grid.className = "game-grid";
+
+      cat.items.forEach((name) => {
+        const initials = name.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+        const card = document.createElement("article");
+        card.className = "game-card";
+        card.innerHTML = `
+          <div class="game-card-body">
+            <div class="game-icon">${initials}</div>
+            <div class="game-name">${name}</div>
+          </div>
+          <button type="button" class="play-btn" data-game="${name}">Play Now</button>
+        `;
+        grid.appendChild(card);
+      });
+
+      header.querySelector(".toggle-btn").addEventListener("click", (e) => {
+        const isHidden = grid.style.display === "none";
+        grid.style.display = isHidden ? "grid" : "none";
+        e.currentTarget.textContent = isHidden ? "Collapse" : "Expand";
+        e.currentTarget.setAttribute("aria-expanded", String(isHidden));
+      });
+
+      section.append(header, grid);
+      catalogEl.appendChild(section);
+    });
+
+    /* ================= AUTH MODAL LOGIC ================= */
+    const authOverlay = document.getElementById("authOverlay");
+    const loginView = document.getElementById("loginView");
+    const registerView = document.getElementById("registerView");
+    const loginMsg = document.getElementById("loginMsg");
+    const registerMsg = document.getElementById("registerMsg");
+
+    function openAuthModal(mode = "login") {
+      loginMsg.textContent = "";
+      registerMsg.textContent = "";
+      if (mode === "register") {
+        loginView.classList.remove("active");
+        registerView.classList.add("active");
+        regPhoneInput.value = "263 ";
+      } else {
+        registerView.classList.remove("active");
+        loginView.classList.add("active");
+      }
+      authOverlay.classList.add("open");
+    }
+
+    function closeAuthModal() {
+      authOverlay.classList.remove("open");
+    }
+
+    document.getElementById("openLoginBtn").addEventListener("click", () => openAuthModal("login"));
+    document.getElementById("openRegisterBtn").addEventListener("click", () => openAuthModal("register"));
+    document.getElementById("switchToRegister").addEventListener("click", () => openAuthModal("register"));
+    document.getElementById("switchToLogin").addEventListener("click", () => openAuthModal("login"));
+    document.getElementById("closeAuthBtn").addEventListener("click", closeAuthModal);
+
+    // Open Login when any other button on the page is clicked
+    document.addEventListener(
+      "click",
+      (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        if (btn.dataset.allowAction === "true") return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        openAuthModal("login");
+      },
+      true
+    );
+
+    authOverlay.addEventListener("click", (e) => {
+      if (e.target === authOverlay) closeAuthModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && authOverlay.classList.contains("open")) {
+        closeAuthModal();
+      }
+    });
+
+    document.querySelectorAll(".toggle-password").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.target);
+        input.type = input.type === "password" ? "text" : "password";
+      });
+    });
+
+    function completeAuthAndRedirect(userLabel, msgEl) {
+      sessionStorage.setItem("africaLottoUser", userLabel);
+      msgEl.style.color = "var(--green-dark)";
+      msgEl.textContent = "Success! Redirecting to dashboard.html...";
+      setTimeout(() => {
+        window.location.href = "dashboard.html";
+      }, 600);
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = document.getElementById("loginUser").value.trim();
+      const pass = document.getElementById("loginPassword").value;
+      if (!user || !pass) {
+        loginMsg.style.color = "var(--red)";
+        loginMsg.textContent = "Please enter your mobile number/username and password.";
+        return;
+      }
+      completeAuthAndRedirect(user, loginMsg);
+    });
+
+    document.getElementById("registerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const phoneRaw = regPhoneInput.value.trim();
+      const pass = document.getElementById("regPassword").value;
+      const formattedPhone = normalizeZimbabwePhone(phoneRaw);
+
+      if (!formattedPhone) {
+        registerMsg.style.color = "var(--red)";
+        registerMsg.textContent = "Enter a valid Zimbabwe number (e.g. 263 77 123 4567).";
+        return;
+      }
+      if (!pass.length) {
+        registerMsg.style.color = "var(--red)";
+        registerMsg.textContent = "Please enter a password.";
+        return;
+      }
+
+      sessionStorage.setItem("africaLottoPhone", formattedPhone);
+      completeAuthAndRedirect(formattedPhone, registerMsg);
+    });
+
+    document.getElementById("forgotLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      loginMsg.style.color = "var(--purple-auth)";
+      loginMsg.textContent = "Password reset link sent to your Zimbabwe mobile (demo).";
+    });
+
+    document.getElementById("smsForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const formatted = normalizeZimbabwePhone(smsInput.value.trim());
+      const status = document.getElementById("smsStatus");
+      if (!formatted) {
+        status.textContent = "Enter a valid Zimbabwe number (263 7x xxx xxxx).";
+        return;
+      }
+      status.textContent = `Demo SMS queued for ${formatted}.`;
+      smsInput.value = "263 ";
+    });
+  </script>
+</body>
+</html>
