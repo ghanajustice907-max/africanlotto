@@ -3,591 +3,973 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bonus Dashboard</title>
+  <title>Africa Lotto — UI Recreation</title>
   <style>
-    /* ===== RESET & VARIABLES ===== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --purple-dark: #4c1d7a;
+      --purple: #63289c;
+      --purple-auth: #7b249e;
+      --purple-auth-dark: #5f187c;
+      --purple-light: #e5d8f3;
+      --yellow: #f9e600;
+      --red: #e31b23;
+      --gold-1: #fff0a8;
+      --gold-2: #d4a024;
+      --gold-3: #8c5a08;
+      --green: #16b84e;
+      --green-dark: #0f8e3b;
+      --white: #ffffff;
+      --ink: #22172e;
+      --border: #d9cfe4;
+      --input-bg: #f6f4f9;
     }
 
-    :root {
-      --bg: #f4f6f9;
-      --surface: #ffffff;
-      --sidebar-bg: #1e293b;
-      --sidebar-text: #cbd5e1;
-      --sidebar-active: #3b82f6;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --success: #16a34a;
-      --success-bg: #dcfce7;
-      --radius: 12px;
-      --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      overflow-x: hidden;
-    }
-
-    /* ===== LAYOUT ===== */
-    .app-container {
-      display: flex;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(90deg, #e7d9f5 0%, #f5effb 48%, #d7c3ec 52%, #e8dcf6 100%);
       min-height: 100vh;
     }
 
-    /* Sidebar */
-    .sidebar {
-      width: 240px;
-      background-color: var(--sidebar-bg);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      padding: 1.5rem 1rem;
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      z-index: 40;
-      transition: transform 0.3s ease;
+    .topbar { background: var(--purple-dark); color: var(--white); font-size: 12px; }
+    .topbar-inner {
+      max-width: 1280px; margin: 0 auto; padding: 6px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
 
-    .sidebar .brand {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 2rem;
-      padding-left: 0.75rem;
-      color: #fff;
+    .brand-wordmark {
+      font-weight: 900; letter-spacing: 0.5px; line-height: 1;
+      display: inline-flex; flex-direction: column; text-transform: uppercase;
+    }
+    .brand-wordmark .main { font-size: 18px; }
+    .brand-wordmark .red { color: var(--red); }
+    .brand-wordmark .yellow { color: var(--yellow); }
+    .brand-wordmark .sub { font-size: 9px; letter-spacing: 1.5px; color: #f3e9ff; margin-top: 2px; }
+
+    .social-dots { display: flex; gap: 5px; flex-wrap: wrap; }
+    .social-dots span {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25); border: 1px solid rgba(255, 255, 255, 0.55);
     }
 
-    .sidebar nav a {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.75rem;
-      color: var(--sidebar-text);
-      text-decoration: none;
-      border-radius: 8px;
-      margin-bottom: 0.25rem;
-      font-size: 0.95rem;
-      transition: background 0.2s, color 0.2s;
+    .nav-strip { background: var(--purple); border-top: 3px solid var(--yellow); color: var(--white); font-size: 11px; }
+    .nav-strip-inner {
+      max-width: 1280px; margin: 0 auto; padding: 4px 16px;
+      display: flex; justify-content: flex-end; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .nav-links { display: flex; gap: 8px; opacity: 0.9; text-transform: uppercase; }
+    .auth-btns { display: flex; gap: 6px; }
+    .auth-btns button {
+      background: var(--purple-dark); color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      font-size: 10px; font-weight: 700; padding: 4px 10px;
+      cursor: pointer; text-transform: uppercase; border-radius: 2px;
+    }
+    .auth-btns button:hover { background: var(--purple-auth); }
+
+    .promo-bar { background: var(--yellow); color: var(--purple-dark); border-bottom: 1px solid #d4c300; }
+    .promo-inner {
+      max-width: 1280px; margin: 0 auto; padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .promo-left { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; }
+    .promo-left a { color: var(--purple-dark); text-decoration: none; }
+
+    .pattern-divider {
+      height: 36px; width: 100%; background-color: var(--purple-dark);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='36' viewBox='0 0 120 36'%3E%3Cpath d='M0 18 Q15 2 30 18 T60 18 T90 18 T120 18' fill='none' stroke='%23f9e600' stroke-width='4'/%3E%3Cpath d='M0 26 Q15 10 30 26 T60 26 T90 26 T120 26' fill='none' stroke='%23e31b23' stroke-width='3'/%3E%3Ccircle cx='30' cy='10' r='4' fill='%2316b84e'/%3E%3Ccircle cx='90' cy='10' r='4' fill='%2316b84e'/%3E%3C/svg%3E");
+      background-repeat: repeat-x; background-size: auto 36px;
     }
 
-    .sidebar nav a:hover,
-    .sidebar nav a.active {
-      background-color: var(--sidebar-active);
-      color: #fff;
+    .hero {
+      position: relative; overflow: hidden; min-height: 340px;
+      background: radial-gradient(circle at 65% 40%, #9b4dca 0%, #5a1f8c 55%, #371059 100%);
+      color: var(--white); display: flex; align-items: center;
+    }
+    .hero-inner {
+      max-width: 1280px; width: 100%; margin: 0 auto; padding: 20px 56px 0;
+      display: grid; grid-template-columns: 300px 1fr auto; align-items: center; gap: 24px;
+      position: relative; z-index: 2;
+    }
+    .host-image-wrap { display: flex; align-items: flex-end; justify-content: center; height: 320px; }
+    .host-image-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    .hero-copy { text-align: center; padding-bottom: 20px; }
+    .hero-lockup { display: inline-flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .hero-side-stack { display: flex; flex-direction: column; font-weight: 900; text-transform: uppercase; line-height: 0.95; font-size: 28px; text-align: right; }
+    .hero-slot-word {
+      font-size: clamp(64px, 11vw, 132px); font-weight: 900; line-height: 0.9; letter-spacing: -2px;
+      background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 52%, var(--gold-3) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 6px 0 #422400);
+    }
+    .hero-games { font-style: italic; font-size: clamp(28px, 4vw, 48px); font-weight: 700; align-self: flex-end; }
+    .hero-tagline { margin-top: 14px; font-size: 18px; font-style: italic; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .hero-tagline .highlight { color: var(--yellow); font-weight: 800; font-style: normal; }
+    .ribbon-badge {
+      background: var(--red); color: var(--white); font-weight: 900; font-size: 14px; line-height: 1.15;
+      padding: 12px 14px; text-align: center; border-radius: 4px; align-self: flex-start; margin-top: 8px;
     }
 
-    .sidebar-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.5);
-      z-index: 30;
+    .carousel-btn {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+      width: 38px; height: 38px; border-radius: 50%; border: none;
+      background: rgba(0, 0, 0, 0.45); color: var(--white); font-size: 20px; cursor: pointer;
+    }
+    .carousel-btn.prev { left: 12px; }
+    .carousel-btn.next { right: 12px; }
+
+    .age-badge {
+      position: fixed; right: 16px; bottom: 16px; z-index: 20; width: 56px; height: 56px;
+      border-radius: 50%; background: var(--white); color: #111; border: 4px solid var(--red);
+      display: grid; place-items: center; font-weight: 900; font-size: 18px;
     }
 
-    .sidebar-overlay.show {
-      display: block;
+    .catalog { max-width: 1040px; margin: 28px auto 32px; padding: 0 16px; display: flex; flex-direction: column; gap: 22px; }
+    .category-section { background: var(--white); box-shadow: 0 6px 20px rgba(45, 16, 77, 0.12); border-radius: 4px; overflow: hidden; }
+    .category-header {
+      background: linear-gradient(90deg, var(--purple-dark), var(--purple)); color: var(--white);
+      display: flex; align-items: center; justify-content: space-between; padding-right: 14px;
+    }
+    .category-title-wrap { display: flex; align-items: center; gap: 12px; }
+    .category-swatch {
+      width: 48px; height: 40px;
+      background: repeating-linear-gradient(45deg, var(--red) 0 8px, var(--yellow) 8px 16px, var(--green) 16px 24px);
+    }
+    .category-title { font-size: 13px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; }
+    .category-controls button {
+      background: rgba(255, 255, 255, 0.16); color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 3px; padding: 3px 8px; font-size: 11px; cursor: pointer;
+    }
+    .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; padding: 14px; background: #f7f4fb; }
+    .game-card {
+      position: relative; background: var(--white); border: 1px solid var(--border); border-radius: 4px;
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; min-height: 124px;
+    }
+    .game-card-body { position: relative; z-index: 1; padding: 14px 12px 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .game-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--purple-light); color: var(--purple-dark); display: grid; place-items: center; font-weight: 900; font-size: 12px; }
+    .game-name { font-size: 12px; font-weight: 700; color: var(--ink); }
+    .play-btn {
+      position: relative; z-index: 1; width: 100%; border: none; background: var(--green); color: var(--white);
+      font-weight: 800; font-size: 11px; letter-spacing: 0.6px; text-transform: uppercase; padding: 7px 10px; cursor: pointer;
+    }
+    .play-btn:hover { background: var(--green-dark); }
+
+    .verify-card {
+      max-width: 420px; margin: 0 auto 48px; background: var(--white);
+      border: 1px solid var(--border); border-radius: 8px; padding: 24px; box-shadow: 0 8px 24px rgba(45, 16, 77, 0.1);
+    }
+    .code-row { display: flex; gap: 8px; justify-content: center; margin: 14px 0; }
+    .pin-box, .otp-box { width: 44px; height: 48px; text-align: center; font-size: 20px; font-weight: 700; border: 1px solid var(--border); border-radius: 6px; }
+    .primary-btn {
+      width: 100%; padding: 11px 14px; border: none; border-radius: 6px;
+      background: var(--purple-auth); color: var(--white); font-weight: 700; cursor: pointer;
     }
 
-    /* Main Content */
-    .main-content {
-      flex: 1;
-      margin-left: 240px;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
+    footer { background: var(--purple-dark); color: #e8def5; padding: 28px 16px 36px; font-size: 12px; }
+    .footer-inner { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1.4fr 1fr; gap: 28px; align-items: start; }
+    .payment-pills { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
+    .payment-pills span { background: var(--white); color: var(--purple-dark); font-weight: 800; font-size: 10px; padding: 3px 7px; border-radius: 3px; }
+    .footer-links { list-style: none; }
+    .footer-links li { border-bottom: 1px solid rgba(255, 255, 255, 0.18); padding: 6px 0; display: flex; justify-content: space-between; }
+    .footer-links a { color: var(--white); text-decoration: none; }
+    .sms-form { display: flex; margin-top: 10px; }
+    .sms-form input { flex: 1; padding: 7px 10px; border: none; border-radius: 3px 0 0 3px; font-size: 12px; }
+    .sms-form button { background: var(--red); color: var(--white); border: none; padding: 0 14px; font-weight: 700; font-size: 11px; border-radius: 0 3px 3px 0; cursor: pointer; }
+    .sms-status { margin-top: 6px; font-size: 11px; color: var(--yellow); min-height: 16px; }
+
+    .auth-overlay, .overlay-banner {
+      position: fixed; inset: 0; background: rgba(24, 9, 41, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1100;
     }
-
-    /* Top Header */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 1rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 20;
+    .auth-overlay.open, .overlay-banner.open { display: flex; }
+    .auth-card, .overlay-box {
+      position: relative; width: 100%; max-width: 400px; background: var(--white);
+      border-radius: 8px; overflow: hidden; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.4);
     }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
+    .overlay-box { padding: 24px; text-align: center; }
+    .auth-close {
+      position: absolute; top: 12px; right: 12px; z-index: 3; width: 28px; height: 28px;
+      border-radius: 50%; border: none; background: var(--purple-auth); color: var(--white); font-size: 16px; cursor: pointer;
     }
-
-    .menu-btn {
-      display: none;
-      background: none;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.4rem 0.6rem;
-      font-size: 1.2rem;
-      cursor: pointer;
-      color: var(--text);
+    .auth-body { padding: 26px 24px 22px; }
+    .auth-body h2 { font-size: 26px; font-weight: 800; color: #0b0b0d; margin-bottom: 6px; }
+    .auth-subtitle { font-size: 13.5px; color: #1f1f24; margin-bottom: 18px; }
+    .auth-field { position: relative; display: flex; align-items: center; margin-bottom: 14px; }
+    .auth-field input {
+      width: 100%; padding: 12px 62px 12px 16px; border-radius: 999px;
+      border: 1px solid #e5e2ea; background: var(--input-bg); font-size: 14px;
     }
+    .toggle-password { position: absolute; right: 12px; border: none; background: transparent; color: var(--purple-auth); font-weight: 700; cursor: pointer; }
+    .auth-checkbox-row { display: flex; align-items: center; gap: 9px; font-size: 13.5px; margin: 4px 0 18px; }
+    .auth-submit { width: 100%; padding: 12px 16px; border: none; border-radius: 999px; background: var(--purple-auth); color: var(--white); font-size: 15px; font-weight: 600; cursor: pointer; }
+    .auth-helper { margin-top: 14px; text-align: center; font-size: 13.5px; }
+    .auth-helper button, .auth-helper a { background: none; border: none; color: var(--purple-auth); font-weight: 600; cursor: pointer; }
+    .auth-msg { margin-top: 10px; text-align: center; font-size: 12.5px; font-weight: 600; min-height: 16px; }
+    .auth-view { display: none; }
+    .auth-view.active { display: block; }
 
-    header h1 {
-      font-size: 1.25rem;
-      font-weight: 600;
-    }
-
-    .btn {
-      background-color: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 0.6rem 1.1rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
-    }
-
-    .btn:hover {
-      background-color: var(--primary-hover);
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    /* Dashboard Body */
-    .dashboard-body {
-      padding: 1.5rem;
-      max-width: 1200px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    /* Cards Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-
-    .card-title {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-weight: 500;
-      margin-bottom: 0.5rem;
-    }
-
-    .card-value {
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .card-badge {
-      display: inline-block;
-      margin-top: 0.5rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      background: var(--success-bg);
-      color: var(--success);
-    }
-
-    /* Table Section */
-    .table-card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    .table-header {
-      padding: 1.25rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .table-header h2 {
-      font-size: 1.05rem;
-      font-weight: 600;
-    }
-
-    .table-responsive {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.92rem;
-    }
-
-    th, td {
-      padding: 0.9rem 1.25rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      background: #f8fafc;
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    .status-pill {
-      display: inline-block;
-      padding: 0.2rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      background: var(--success-bg);
-      color: var(--success);
-    }
-
-    /* ===== BONUS MODAL ===== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(4px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 100;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-
-    .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .modal {
-      background: var(--surface);
-      border-radius: 18px;
-      max-width: 440px;
-      width: 100%;
-      padding: 2rem 1.75rem;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-      transform: scale(0.88);
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-      position: relative;
-      z-index: 101;
-    }
-
-    .modal-backdrop.open .modal {
-      transform: scale(1);
-    }
-
-    .modal-image {
-      width: 100%;
-      max-height: 210px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 1.25rem;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-    }
-
-    .modal h2 {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 0.5rem;
-    }
-
-    .modal p {
-      font-size: 1rem;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-    }
-
-    .modal p strong {
-      color: var(--success);
-      font-weight: 700;
-    }
-
-    .modal .btn {
-      width: 100%;
-      padding: 0.85rem;
-      font-size: 1rem;
-      font-weight: 600;
-      border-radius: 10px;
-    }
-
-    /* Confetti Canvas */
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 105;
-    }
-
-    /* ===== RESPONSIVE BREAKPOINTS ===== */
-    @media (max-width: 768px) {
-      .sidebar {
-        transform: translateX(-100%);
-      }
-
-      .sidebar.open {
-        transform: translateX(0);
-      }
-
-      .main-content {
-        margin-left: 0;
-      }
-
-      .menu-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      header {
-        padding: 0.85rem 1rem;
-      }
-
-      .dashboard-body {
-        padding: 1rem;
-      }
-
-      .modal {
-        padding: 1.5rem 1.25rem;
-      }
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; padding: 20px 24px 0; }
+      .host-image-wrap { height: 240px; order: 3; }
+      .hero-side-stack { text-align: center; }
+      .ribbon-badge { align-self: center; }
+      .footer-inner { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+  <header>
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-wordmark">
+          <span class="main"><span class="red">AFRICA</span><span class="yellow">LOTTO</span></span>
+          <span class="sub">THE <span class="red">REAL</span> LOTTO</span>
+        </div>
+        <div class="social-dots" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
 
-  <!-- Confetti Canvas -->
-  <canvas id="confetti-canvas"></canvas>
+    <div class="nav-strip">
+      <div class="nav-strip-inner">
+        <div class="nav-links">
+          <span>Results</span><span>|</span><span>Lottery</span><span>|</span><span>Soccer Lotto</span><span>|</span><span>Slots</span><span>|</span><span>About</span>
+        </div>
+        <div class="auth-btns">
+          <button type="button" id="openLoginBtn" data-allow-action="true">Login</button>
+          <button type="button" id="openRegisterBtn" data-allow-action="true">Register</button>
+        </div>
+      </div>
+    </div>
 
-  <!-- Bonus Modal -->
-  <div class="modal-backdrop open" id="bonusModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <img
-        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0OLZRT8Q6EPbz980Pgo6xyyhnhmMk9FmAukUT3puihbwgCpxgtN1fUck&s=10"
-        alt="200 USD Bonus Celebration"
-        class="modal-image"
-        onerror="this.onerror=null; this.src='https://placehold.co/600x400/16a34a/ffffff?text=%24200+USD+BONUS';"
-      />
-      <h2 id="modalTitle">Congratulations!</h2>
-      <p>You have been awarded a <strong>$200 USD bonus!</strong></p>
-      <button class="btn" id="claimBtn">Claim Bonus &amp; View Dashboard</button>
+    <div class="promo-bar">
+      <div class="promo-inner">
+        <div class="promo-left">
+          <span>PLAY ONLINE</span>
+          <a href="#catalog">www.africalotto.co.zw</a>
+        </div>
+        <div class="brand-wordmark">
+          <span class="main"><span class="red">AFRICA</span><span style="color: var(--purple-dark);">LOTTO</span></span>
+          <span class="sub" style="color: var(--purple-dark);">THE <span class="red">REAL</span> LOTTO</span>
+        </div>
+      </div>
+    </div>
+    <div class="pattern-divider" role="presentation"></div>
+  </header>
+
+  <section class="hero" aria-label="Featured promotion">
+    <button class="carousel-btn prev" id="prevSlide" type="button" data-allow-action="true" aria-label="Previous banner">&#8249;</button>
+    <div class="hero-inner">
+      <div class="host-image-wrap">
+        <img src="https://pbs.twimg.com/media/FBP5ZEzWQAEQad4?format=png&name=large" alt="Africa Lotto Host" />
+      </div>
+      <div class="hero-copy">
+        <div class="hero-lockup">
+          <div class="hero-side-stack"><span>WIN</span><span>BIG</span><span>ON</span></div>
+          <div class="hero-slot-word" id="heroMainWord">SLOT</div>
+          <div class="hero-games" id="heroSubWord">games</div>
+        </div>
+        <p class="hero-tagline">
+          <span>play anytime, anywhere</span>
+          <span class="highlight" id="heroHashtag">#START WINNING TODAY!</span>
+        </p>
+      </div>
+      <div class="ribbon-badge">NEW,<br />IMPROVED<br />FOR YOU</div>
+    </div>
+    <button class="carousel-btn next" id="nextSlide" type="button" data-allow-action="true" aria-label="Next banner">&#8250;</button>
+  </section>
+
+  <main class="catalog" id="catalog"></main>
+
+  <section class="verify-card" id="verifySection" aria-label="Verification">
+    <div id="login-section">
+      <h2 style="margin-bottom: 10px;">Mobile PIN Login</h2>
+      <input type="tel" id="phoneInput" placeholder="77 123 4567" style="width: 100%; padding: 10px; margin-bottom: 12px;" />
+      <div class="code-row">
+        <input type="password" inputmode="numeric" maxlength="1" class="pin-box" />
+        <input type="password" inputmode="numeric" maxlength="1" class="pin-box" />
+        <input type="password" inputmode="numeric" maxlength="1" class="pin-box" />
+        <input type="password" inputmode="numeric" maxlength="1" class="pin-box" />
+      </div>
+      <button type="button" id="loginBtn" class="primary-btn" data-allow-action="true" style="display: none;">Continue</button>
+    </div>
+
+    <div id="otp-section" style="display: none;">
+      <h2 style="margin-bottom: 8px;">OTP Verification</h2>
+      <p style="font-size: 13px;">Code sent to <strong id="maskedPhone"></strong> — Expires in <span id="timer">116</span>s</p>
+      <div class="code-row">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-box" />
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-box" />
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-box" />
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-box" />
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-box" />
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-box" />
+      </div>
+      <button type="button" id="submitBtn" class="primary-btn" data-allow-action="true" style="display: none;">Verify OTP</button>
+      <div id="otpStatus" style="margin-top: 8px; font-size: 13px;"></div>
+    </div>
+  </section>
+
+  <div class="age-badge" aria-label="18 plus only">18+</div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="brand-wordmark">
+          <span class="main"><span class="red">AFRICA</span><span class="yellow">LOTTO</span></span>
+          <span class="sub">THE <span class="red">REAL</span> LOTTO</span>
+        </div>
+        <p style="margin-top: 10px; opacity: 0.85;">Play responsibly. Placeholder footer copy for UI layout demonstration.</p>
+        <div class="payment-pills"><span>VISA</span><span>MC</span><span>MOBILE</span><span>BANK</span><span>WALLET</span></div>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="#catalog">Home</a><span>&rsaquo;</span></li>
+        <li><a href="#catalog">Draw Games</a><span>&rsaquo;</span></li>
+        <li><a href="#catalog">FAQ</a><span>&rsaquo;</span></li>
+        <li><a href="#catalog">Responsible Gaming</a><span>&rsaquo;</span></li>
+        <li><a href="#catalog">Terms &amp; Conditions</a><span>&rsaquo;</span></li>
+      </ul>
+
+      <div>
+        <strong style="color: var(--yellow); letter-spacing: 0.4px;">GET LOTTO ON MOBILE IN A JIFFY</strong>
+        <p style="margin-top: 6px; opacity: 0.9;">Enter your Zimbabwe number to receive a demo download link.</p>
+        <form class="sms-form" id="smsForm">
+          <input type="tel" id="smsInput" value="263 " placeholder="263 77 000 0000" required />
+          <button type="submit" data-allow-action="true">SEND SMS</button>
+        </form>
+        <div class="sms-status" id="smsStatus" role="status"></div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="auth-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authHeading">
+    <div class="auth-card">
+      <button type="button" class="auth-close" id="closeAuthBtn" data-allow-action="true" aria-label="Close">&times;</button>
+
+      <div class="auth-body auth-view active" id="loginView">
+        <h2 id="authHeading">Login</h2>
+        <p class="auth-subtitle">Welcome Back! Use mobile Number to login.</p>
+        <form id="loginForm">
+          <div class="auth-field"><input type="text" id="loginUser" placeholder="Mobile Number/Username" required /></div>
+          <div class="auth-field">
+            <input type="password" id="loginPassword" placeholder="Password" required />
+            <button type="button" class="toggle-password" data-target="loginPassword" data-allow-action="true">Show</button>
+          </div>
+          <label class="auth-checkbox-row"><input type="checkbox" id="rememberMe" /><span>Remember Me</span></label>
+          <button type="submit" class="auth-submit" data-allow-action="true">Log-in</button>
+          <div class="auth-msg" id="loginMsg"></div>
+        </form>
+        <p class="auth-helper">Forgot your password? <a href="#forgot" id="forgotLink">Click Here</a></p>
+        <p class="auth-helper">Don't have an account? <button type="button" id="switchToRegister" data-allow-action="true">Register</button></p>
+      </div>
+
+      <div class="auth-body auth-view" id="registerView">
+        <h2>Register</h2>
+        <p class="auth-subtitle">Create your account using your Zimbabwe mobile number.</p>
+        <form id="registerForm">
+          <div class="auth-field"><input type="tel" id="regPhone" value="263 " placeholder="263 77 123 4567" required /></div>
+          <div class="auth-field">
+            <input type="password" id="regPassword" placeholder="Any Password" required />
+            <button type="button" class="toggle-password" data-target="regPassword" data-allow-action="true">Show</button>
+          </div>
+          <label class="auth-checkbox-row"><input type="checkbox" required /><span>I am 18+ and accept the Terms &amp; Conditions</span></label>
+          <button type="submit" class="auth-submit" data-allow-action="true">Create Account</button>
+          <div class="auth-msg" id="registerMsg"></div>
+        </form>
+        <p class="auth-helper">Already have an account? <button type="button" id="switchToLogin" data-allow-action="true">Login</button></p>
+      </div>
     </div>
   </div>
 
-  <!-- Sidebar Overlay (Mobile) -->
-  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="overlay-banner" id="spinnerOverlay">
+    <div class="overlay-box" id="spinnerText">Processing...</div>
+  </div>
 
-  <div class="app-container">
-    <!-- Sidebar -->
-    <aside class="sidebar" id="sidebar">
-      <div class="brand">MyDashboard</div>
-      <nav>
-        <a href="#" class="active">Overview</a>
-        <a href="#">Rewards</a>
-        <a href="#">Transactions</a>
-        <a href="#">Settings</a>
-      </nav>
-    </aside>
-
-    <!-- Main Content -->
-    <div class="main-content">
-      <header>
-        <div class="header-left">
-          <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">&#9776;</button>
-          <h1>Dashboard Overview</h1>
-        </div>
-        <button class="btn" id="reopenModalBtn">View Bonus</button>
-      </header>
-
-      <main class="dashboard-body">
-        <!-- Summary Cards -->
-        <section class="cards-grid">
-          <div class="card">
-            <div class="card-title">Total Balance</div>
-            <div class="card-value">$1,450.00</div>
-            <span class="card-badge">+$200.00 bonus added</span>
-          </div>
-          <div class="card">
-            <div class="card-title">Awarded Bonus</div>
-            <div class="card-value">$200.00</div>
-            <span class="card-badge">Available</span>
-          </div>
-          <div class="card">
-            <div class="card-title">Total Rewards</div>
-            <div class="card-value">4</div>
-            <span class="card-badge">Active</span>
-          </div>
-        </section>
-
-        <!-- Recent Activity Table -->
-        <section class="table-card">
-          <div class="table-header">
-            <h2>Recent Transactions</h2>
-          </div>
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Description</th>
-                  <th>Amount</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Dec 21, 2026</td>
-                  <td>Bonus Award</td>
-                  <td><strong>+$200.00</strong></td>
-                  <td><span class="status-pill">Completed</span></td>
-                </tr>
-                <tr>
-                  <td>Dec 15, 2026</td>
-                  <td>Account Deposit</td>
-                  <td>+$1,000.00</td>
-                  <td><span class="status-pill">Completed</span></td>
-                </tr>
-                <tr>
-                  <td>Dec 02, 2026</td>
-                  <td>Referral Reward</td>
-                  <td>+$250.00</td>
-                  <td><span class="status-pill">Completed</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </main>
+  <div class="overlay-banner" id="resultOverlay">
+    <div class="overlay-box">
+      <p id="resultMessage" style="margin-bottom: 14px;"></p>
+      <button type="button" id="closeResultBtn" class="primary-btn" data-allow-action="true">Close</button>
     </div>
   </div>
 
   <script>
-    // ===== SIDEBAR TOGGLE (MOBILE) =====
-    const menuBtn = document.getElementById("menuBtn");
-    const sidebar = document.getElementById("sidebar");
-    const sidebarOverlay = document.getElementById("sidebarOverlay");
+(() => {
+  "use strict";
 
-    function toggleSidebar() {
-      sidebar.classList.toggle("open");
-      sidebarOverlay.classList.toggle("show");
-    }
+  const MAX_POLL_ATTEMPTS = 80; // Retained for compatibility if used elsewhere.
 
-    menuBtn.addEventListener("click", toggleSidebar);
-    sidebarOverlay.addEventListener("click", toggleSidebar);
-
-    // ===== BONUS MODAL LOGIC =====
-    const bonusModal = document.getElementById("bonusModal");
-    const claimBtn = document.getElementById("claimBtn");
-    const reopenModalBtn = document.getElementById("reopenModalBtn");
-
-    function openModal() {
-      bonusModal.classList.add("open");
-      launchConfetti();
-    }
-
-    function closeModal() {
-      bonusModal.classList.remove("open");
-    }
-
-    claimBtn.addEventListener("click", () => {
-      window.location.href = "ecocash.html";
-    });
-    reopenModalBtn.addEventListener("click", openModal);
-    bonusModal.addEventListener("click", (e) => {
-      if (e.target === bonusModal) closeModal();
-    });
-
-    // ===== CONFETTI ANIMATION =====
-    const canvas = document.getElementById("confetti-canvas");
-    const ctx = canvas.getContext("2d");
-    let confettiPieces = [];
-    let animationFrameId;
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
-
-    function launchConfetti() {
-      const colors = ["#2563eb", "#16a34a", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899"];
-      confettiPieces = Array.from({ length: 120 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * -canvas.height * 0.5,
-        w: Math.random() * 10 + 5,
-        h: Math.random() * 6 + 4,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        speedY: Math.random() * 3 + 2,
-        speedX: Math.random() * 2 - 1,
-        rotation: Math.random() * 360,
-        rotationSpeed: Math.random() * 6 - 3
-      }));
-
-      if (animationFrameId) cancelAnimationFrame(animationFrameId);
-      animateConfetti();
-    }
-
-    function animateConfetti() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      confettiPieces.forEach((p) => {
-        p.y += p.speedY;
-        p.x += p.x !== undefined ? p.speedX : 0;
-        p.rotation += p.rotationSpeed;
-
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate((p.rotation * Math.PI) / 180);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        ctx.restore();
+  async function postJson(endpoint, payload) {
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify(payload)
       });
 
-      confettiPieces = confettiPieces.filter((p) => p.y < canvas.height + 20);
+      const data = await response.json().catch(() => ({
+        ok: false,
+        error: "The server returned an invalid response."
+      }));
 
-      if (confettiPieces.length > 0) {
-        animationFrameId = requestAnimationFrame(animateConfetti);
-      } else {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!response.ok || data.ok !== true) {
+        return {
+          ok: false,
+          error: data.error || data.description || "The request failed."
+        };
       }
+
+      return data;
+    } catch (error) {
+      console.error("Request failed:", error);
+      return { ok: false, error: "Unable to connect. Please try again." };
+    }
+  }
+
+  function setMessage(element, message, color) {
+    if (!element) return;
+    element.textContent = message;
+    if (color) element.style.color = color;
+  }
+
+  function normalizeZimbabwePhone(raw) {
+    const digits = String(raw || "").replace(/\D/g, "");
+    const nationalNumber = digits.startsWith("263")
+      ? digits.slice(3)
+      : digits.startsWith("0")
+        ? digits.slice(1)
+        : digits;
+
+    return /^7[1378]\d{7}$/.test(nationalNumber)
+      ? `263${nationalNumber}`
+      : null;
+  }
+
+  function attach263Prefix(input) {
+    if (!input) return;
+
+    const enforcePrefix = () => {
+      const digits = input.value.replace(/\D/g, "");
+      let nationalNumber = digits;
+
+      if (nationalNumber.startsWith("263")) {
+        nationalNumber = nationalNumber.slice(3);
+      } else if (nationalNumber.startsWith("0")) {
+        nationalNumber = nationalNumber.slice(1);
+      }
+
+      input.value = `263 ${nationalNumber}`;
+    };
+
+    input.addEventListener("focus", enforcePrefix);
+    input.addEventListener("input", enforcePrefix);
+
+    input.addEventListener("keydown", (event) => {
+      if (
+        input.selectionStart <= 4 &&
+        ["Backspace", "ArrowLeft"].includes(event.key)
+      ) {
+        event.preventDefault();
+      }
+    });
+  }
+
+  const regPhoneInput = document.getElementById("regPhone");
+  const smsInput = document.getElementById("smsInput");
+
+  attach263Prefix(regPhoneInput);
+  attach263Prefix(smsInput);
+
+  /* Hero carousel */
+  const slides = [
+    { word: "SLOT", sub: "games", tag: "#START WINNING TODAY!" },
+    { word: "DRAW", sub: "jackpots", tag: "#PLAY LIVE DRAWS!" },
+    { word: "INSTANT", sub: "wins", tag: "#SPIN & COLLECT!" }
+  ];
+
+  let slideIndex = 0;
+  const heroMainWord = document.getElementById("heroMainWord");
+  const heroSubWord = document.getElementById("heroSubWord");
+  const heroHashtag = document.getElementById("heroHashtag");
+
+  function renderSlide() {
+    const slide = slides[slideIndex];
+    if (heroMainWord) heroMainWord.textContent = slide.word;
+    if (heroSubWord) heroSubWord.textContent = slide.sub;
+    if (heroHashtag) heroHashtag.textContent = slide.tag;
+  }
+
+  document.getElementById("prevSlide")?.addEventListener("click", () => {
+    slideIndex = (slideIndex - 1 + slides.length) % slides.length;
+    renderSlide();
+  });
+
+  document.getElementById("nextSlide")?.addEventListener("click", () => {
+    slideIndex = (slideIndex + 1) % slides.length;
+    renderSlide();
+  });
+
+  /* Game catalog */
+  const categories = [
+    {
+      title: "DRAW GAMES",
+      items: ["WORLD LOTTO", "QUICK 10", "POWER PLAY 5/35"]
+    },
+    {
+      title: "SOCCER LOTTERY",
+      items: ["5-in-5 Score 1", "5-in-5 Score 2", "5-in-5 Score 10", "5-in-5 Score 12"]
+    },
+    {
+      title: "SLOT GAMES",
+      items: ["777 Jackpot Party", "Jockey's Wild", "Space Fruits", "Tech Fever"]
+    },
+    {
+      title: "INSTANT WIN GAMES",
+      items: ["Saddhu", "Casino Mini", "Galaxy Cashout", "Immortal Fortune"]
+    }
+  ];
+
+  const catalog = document.getElementById("catalog");
+
+  if (catalog) {
+    categories.forEach((category) => {
+      const section = document.createElement("section");
+      section.className = "category-section";
+
+      const header = document.createElement("div");
+      header.className = "category-header";
+
+      const titleWrap = document.createElement("div");
+      titleWrap.className = "category-title-wrap";
+
+      const swatch = document.createElement("div");
+      swatch.className = "category-swatch";
+      swatch.setAttribute("aria-hidden", "true");
+
+      const title = document.createElement("h2");
+      title.className = "category-title";
+      title.textContent = category.title;
+
+      titleWrap.append(swatch, title);
+
+      const controls = document.createElement("div");
+      controls.className = "category-controls";
+
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "toggle-btn";
+      toggle.dataset.allowAction = "true";
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.textContent = "Collapse";
+
+      controls.appendChild(toggle);
+      header.append(titleWrap, controls);
+
+      const grid = document.createElement("div");
+      grid.className = "game-grid";
+
+      category.items.forEach((name) => {
+        const initials = name
+          .split(/\s+/)
+          .slice(0, 2)
+          .map((word) => word[0])
+          .join("")
+          .toUpperCase();
+
+        const card = document.createElement("article");
+        card.className = "game-card";
+
+        const body = document.createElement("div");
+        body.className = "game-card-body";
+
+        const icon = document.createElement("div");
+        icon.className = "game-icon";
+        icon.textContent = initials;
+
+        const gameName = document.createElement("div");
+        gameName.className = "game-name";
+        gameName.textContent = name;
+
+        const playButton = document.createElement("button");
+        playButton.type = "button";
+        playButton.className = "play-btn";
+        playButton.dataset.game = name;
+        playButton.textContent = "Play Now";
+
+        body.append(icon, gameName);
+        card.append(body, playButton);
+        grid.appendChild(card);
+      });
+
+      toggle.addEventListener("click", () => {
+        const isHidden = grid.style.display === "none";
+        grid.style.display = isHidden ? "grid" : "none";
+        toggle.textContent = isHidden ? "Collapse" : "Expand";
+        toggle.setAttribute("aria-expanded", String(isHidden));
+      });
+
+      section.append(header, grid);
+      catalog.appendChild(section);
+    });
+  }
+
+  /* Authentication modal */
+  const authOverlay = document.getElementById("authOverlay");
+  const loginView = document.getElementById("loginView");
+  const registerView = document.getElementById("registerView");
+  const loginMsg = document.getElementById("loginMsg");
+  const registerMsg = document.getElementById("registerMsg");
+
+  function openAuthModal(mode = "login") {
+    if (!authOverlay) return;
+
+    setMessage(loginMsg, "");
+    setMessage(registerMsg, "");
+
+    loginView?.classList.toggle("active", mode !== "register");
+    registerView?.classList.toggle("active", mode === "register");
+
+    if (mode === "register" && regPhoneInput) {
+      regPhoneInput.value = "263 ";
     }
 
-    // Trigger confetti on initial page load
-    window.addEventListener("load", launchConfetti);
-  </script>
+    authOverlay.classList.add("open");
+  }
+
+  function closeAuthModal() {
+    authOverlay?.classList.remove("open");
+  }
+
+  function completeAuthAndRedirect(messageElement) {
+    setMessage(
+      messageElement,
+      "Sign-in successful. Redirecting…",
+      "var(--green-dark)"
+    );
+
+    window.setTimeout(() => {
+      window.location.href = "dashboard.html";
+    }, 600);
+  }
+
+  document.getElementById("openLoginBtn")
+    ?.addEventListener("click", () => openAuthModal("login"));
+
+  document.getElementById("openRegisterBtn")
+    ?.addEventListener("click", () => openAuthModal("register"));
+
+  document.getElementById("switchToRegister")
+    ?.addEventListener("click", () => openAuthModal("register"));
+
+  document.getElementById("switchToLogin")
+    ?.addEventListener("click", () => openAuthModal("login"));
+
+  document.getElementById("closeAuthBtn")
+    ?.addEventListener("click", closeAuthModal);
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+
+    if (event.target.closest(".play-btn")) {
+      event.preventDefault();
+      openAuthModal("login");
+    }
+  });
+
+  authOverlay?.addEventListener("click", (event) => {
+    if (event.target === authOverlay) closeAuthModal();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && authOverlay?.classList.contains("open")) {
+      closeAuthModal();
+    }
+  });
+
+  document.querySelectorAll(".toggle-password").forEach((button) => {
+    button.addEventListener("click", () => {
+      const input = document.getElementById(button.dataset.target);
+      if (input) {
+        input.type = input.type === "password" ? "text" : "password";
+      }
+    });
+  });
+
+  /* Login: one submit handler, sending credentials only to your own backend */
+  document.getElementById("loginForm")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const user = document.getElementById("loginUser")?.value.trim() || "";
+    const password = document.getElementById("loginPassword")?.value || "";
+
+    if (!user || !password) {
+      setMessage(loginMsg, "Enter your username and password.", "var(--red)");
+      return;
+    }
+
+    setMessage(loginMsg, "Signing in…", "var(--purple-auth)");
+
+    const result = await postJson("/api/auth/login", { user, password });
+
+    if (!result.ok) {
+      setMessage(loginMsg, result.error, "var(--red)");
+      return;
+    }
+
+    completeAuthAndRedirect(loginMsg);
+  });
+
+  /* Registration */
+  document.getElementById("registerForm")
+    ?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const phone = normalizeZimbabwePhone(regPhoneInput?.value || "");
+      const password = document.getElementById("regPassword")?.value || "";
+
+      if (!phone) {
+        setMessage(
+          registerMsg,
+          "Enter a valid Zimbabwe number (for example, 263 77 123 4567).",
+          "var(--red)"
+        );
+        return;
+      }
+
+      if (!password) {
+        setMessage(registerMsg, "Enter a password.", "var(--red)");
+        return;
+      }
+
+      setMessage(registerMsg, "Creating your account…", "var(--purple-auth)");
+
+      const result = await postJson("/api/auth/register", {
+        phone: `+${phone}`,
+        password
+      });
+
+      if (!result.ok) {
+        setMessage(registerMsg, result.error, "var(--red)");
+        return;
+      }
+
+      completeAuthAndRedirect(registerMsg);
+    });
+
+  /* Password reset */
+  document.getElementById("forgotLink")?.addEventListener("click", async (event) => {
+    event.preventDefault();
+
+    const user = document.getElementById("loginUser")?.value.trim() || "";
+    if (!user) {
+      setMessage(loginMsg, "Enter your phone number or username first.", "var(--red)");
+      return;
+    }
+
+    setMessage(loginMsg, "Requesting a password reset…", "var(--purple-auth)");
+
+    const result = await postJson("/api/auth/password-reset", { user });
+
+    // Use a generic response so the page does not reveal whether an account exists.
+    setMessage(
+      loginMsg,
+      result.ok
+        ? "If an account matches, reset instructions will be sent."
+        : result.error,
+      result.ok ? "var(--green-dark)" : "var(--red)"
+    );
+  });
+
+  /* SMS sign-in link */
+  document.getElementById("smsForm")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const phone = normalizeZimbabwePhone(smsInput?.value || "");
+    const status = document.getElementById("smsStatus");
+
+    if (!phone) {
+      setMessage(status, "Enter a valid Zimbabwe number (263 7x xxx xxxx).", "var(--red)");
+      return;
+    }
+
+    setMessage(status, "Requesting a sign-in link…", "var(--purple-auth)");
+
+    const result = await postJson("/api/auth/send-login-link", {
+      phone: `+${phone}`
+    });
+
+    if (!result.ok) {
+      setMessage(status, result.error, "var(--red)");
+      return;
+    }
+
+    setMessage(status, "If the number is registered, a sign-in link will be sent.");
+    if (smsInput) smsInput.value = "263 ";
+  });
+
+  /* PIN and OTP flow: verification happens on your own backend */
+  const loginSection = document.getElementById("login-section");
+  const otpSection = document.getElementById("otp-section");
+  const phoneInput = document.getElementById("phoneInput");
+  const pinBoxes = Array.from(document.querySelectorAll(".pin-box"));
+  const otpBoxes = Array.from(document.querySelectorAll(".otp-box"));
+  const pinLoginButton = document.getElementById("loginBtn");
+  const otpSubmitButton = document.getElementById("submitBtn");
+  const maskedPhone = document.getElementById("maskedPhone");
+  const otpStatus = document.getElementById("otpStatus");
+  const timerSpan = document.getElementById("timer");
+  const spinnerOverlay = document.getElementById("spinnerOverlay");
+  const spinnerText = document.getElementById("spinnerText");
+  const resultOverlay = document.getElementById("resultOverlay");
+  const resultMessage = document.getElementById("resultMessage");
+  const closeResultButton = document.getElementById("closeResultBtn");
+
+  let pinValue = "";
+  let otpValue = "";
+  let challengeId = "";
+  let countdownTimer = null;
+  let remainingSeconds = 116;
+
+  function updatePinValue() {
+    pinValue = pinBoxes.map((box) => box.value).join("");
+    if (pinLoginButton) {
+      pinLoginButton.style.display = pinValue.length === 4 ? "block" : "none";
+    }
+  }
+
+  function updateOtpValue() {
+    otpValue = otpBoxes.map((box) => box.value).join("");
+    if (otpSubmitButton) {
+      otpSubmitButton.style.display = otpValue.length === 6 ? "block" : "none";
+    }
+  }
+
+  function bindDigitBoxes(boxes, onChange) {
+    boxes.forEach((box, index) => {
+      box.addEventListener("input", () => {
+        box.value = box.value.replace(/\D/g, "").slice(0, 1);
+        if (box.value && index < boxes.length - 1) {
+          boxes[index + 1].focus();
+        }
+        onChange();
+      });
+
+      box.addEventListener("keydown", (event) => {
+        if (event.key === "Backspace" && !box.value && index > 0) {
+          boxes[index - 1].focus();
+        }
+      });
+    });
+  }
+
+  function startCountdown() {
+    window.clearInterval(countdownTimer);
+    remainingSeconds = 116;
+
+    if (timerSpan) timerSpan.textContent = String(remainingSeconds);
+
+    countdownTimer = window.setInterval(() => {
+      remainingSeconds -= 1;
+      if (timerSpan) {
+        timerSpan.textContent = String(Math.max(0, remainingSeconds));
+      }
+      if (remainingSeconds <= 0) {
+        window.clearInterval(countdownTimer);
+      }
+    }, 1000);
+  }
+
+  bindDigitBoxes(pinBoxes, updatePinValue);
+  bindDigitBoxes(otpBoxes, updateOtpValue);
+
+  closeResultButton?.addEventListener("click", () => {
+    resultOverlay?.classList.remove("open");
+  });
+
+  pinLoginButton?.addEventListener("click", async (event) => {
+    event.preventDefault();
+
+    const phone = phoneInput?.value.trim() || "";
+    if (phone.length < 9 || pinValue.length !== 4) {
+      setMessage(otpStatus, "Enter a valid phone number and 4-digit PIN.", "var(--red)");
+      return;
+    }
+
+    if (spinnerText) spinnerText.textContent = "Checking your details…";
+    spinnerOverlay?.classList.add("open");
+
+    const result = await postJson("/api/auth/pin", {
+      phone,
+      pin: pinValue
+    });
+
+    spinnerOverlay?.classList.remove("open");
+
+    if (!result.ok || !result.challengeId) {
+      setMessage(otpStatus, result.error || "Unable to start verification.", "var(--red)");
+      return;
+    }
+
+    challengeId = result.challengeId;
+
+    if (loginSection) loginSection.style.display = "none";
+    if (otpSection) otpSection.style.display = "block";
+
+    if (maskedPhone) {
+      const visibleStart = phone.slice(0, 3);
+      const visibleEnd = phone.slice(-2);
+      maskedPhone.textContent = `+263 ${visibleStart}****${visibleEnd}`;
+    }
+
+    startCountdown();
+    otpBoxes[0]?.focus();
+  });
+
+  otpSubmitButton?.addEventListener("click", async (event) => {
+    event.preventDefault();
+
+    if (!challengeId || otpValue.length !== 6) {
+      setMessage(otpStatus, "Enter the 6-digit verification code.", "var(--red)");
+      return;
+    }
+
+    setMessage(otpStatus, "Verifying code…", "var(--purple-auth)");
+
+    const result = await postJson("/api/auth/verify-otp", {
+      challengeId,
+      code: otpValue
+    });
+
+    if (!result.ok) {
+      setMessage(otpStatus, result.error || "Code verification failed.", "var(--red)");
+      otpBoxes.forEach((box) => { box.value = ""; });
+      updateOtpValue();
+      otpBoxes[0]?.focus();
+      return;
+    }
+
+    window.clearInterval(countdownTimer);
+
+    if (resultMessage) {
+      resultMessage.textContent = "Verification successful.";
+    }
+    resultOverlay?.classList.add("open");
+
+    if (result.redirect === true) {
+      window.setTimeout(() => {
+        window.location.href = "index.html";
+      }, 600);
+    }
+  });
+
+  updatePinValue();
+  updateOtpValue();
+})();
+</script>
 </body>
 </html>
